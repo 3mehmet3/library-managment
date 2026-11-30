@@ -209,6 +209,11 @@ class LibraryTest {
     }
 
     @Test
+    void borrow_nullDate_isCheckedBeforeLookup() {
+        assertThrows(IllegalArgumentException.class, () -> library.borrow("missing", "missing", null));
+    }
+
+    @Test
     void borrow_nullDate_throwsIllegalArgumentException() {
         registerStudent();
         addBook("b1");

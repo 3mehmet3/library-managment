@@ -53,6 +53,9 @@ public class Library {
     }
 
     public Loan borrow(String patronId, String itemId, LocalDate date) {
+        if (date == null) {
+            throw new IllegalArgumentException("Borrow date must not be null");
+        }
         Patron patron = findPatron(patronId);
         LibraryItem item = findItem(itemId);
         if (patron.hasOutstandingFine()) {
