@@ -1,5 +1,7 @@
 package com.library.model;
 
+import java.util.Objects;
+
 import com.library.exception.InvalidPaymentException;
 import com.library.policy.PatronPolicy;
 import java.math.BigDecimal;
@@ -64,5 +66,16 @@ public class Patron {
             throw new InvalidPaymentException("Payment amount exceeds fine balance");
         }
         fineBalance = fineBalance.subtract(amount);
+    }
+    @Override
+    public final boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Patron that)) return false;
+        return id.equals(that.id);
+    }
+
+    @Override
+    public final int hashCode() {
+        return Objects.hash(id);
     }
 }

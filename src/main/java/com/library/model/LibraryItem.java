@@ -1,5 +1,7 @@
 package com.library.model;
 
+import java.util.Objects;
+
 public abstract class LibraryItem {
 
     private final String id;
@@ -25,4 +27,15 @@ public abstract class LibraryItem {
     }
 
     public abstract int getLoanPeriodDays();
+    @Override
+    public final boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof LibraryItem that)) return false;
+        return id.equals(that.id);
+    }
+
+    @Override
+    public final int hashCode() {
+        return Objects.hash(id);
+    }
 }
