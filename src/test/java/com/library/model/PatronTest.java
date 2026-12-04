@@ -112,4 +112,12 @@ class PatronTest {
     void payFine_nullAmount_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> patron.payFine(null));
     }
+    @Test
+    void equality_ignoresNameAndBalance() {
+        Patron other = new Patron("p1", "Different", new StudentPolicy());
+        patron.addFine(new BigDecimal("1.00"));
+        assertEquals(patron, other);
+        assertEquals(patron.hashCode(), other.hashCode());
+        assertFalse(patron.equals(new Patron("p2", "Ali", new StudentPolicy())));
+    }
 }

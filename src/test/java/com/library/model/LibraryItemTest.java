@@ -1,6 +1,7 @@
 package com.library.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
@@ -50,5 +51,13 @@ class LibraryItemTest {
     @Test
     void constructor_blankTitle_throwsIllegalArgumentException() {
         assertThrows(IllegalArgumentException.class, () -> new Book("b1", ""));
+    }
+    @Test
+    void equality_sameIdAcrossTypes_hasSameHash() {
+        LibraryItem book = new Book("shared", "Book");
+        LibraryItem dvd = new Dvd("shared", "Dvd");
+        assertEquals(book, dvd);
+        assertEquals(book.hashCode(), dvd.hashCode());
+        assertFalse(book.equals(new Book("other", "Book")));
     }
 }
